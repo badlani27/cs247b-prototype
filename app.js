@@ -121,6 +121,7 @@ const elements = {
   outputWin: document.getElementById("output-win"),
   outputChallenge: document.getElementById("output-challenge"),
   outputTime: document.getElementById("output-time"),
+  gentleNudgeText: document.getElementById("gentle-nudge-text"),
   toast: document.getElementById("toast")
 };
 
@@ -128,6 +129,22 @@ const storageKey = "talktalk-log";
 const today = new Date();
 const todayIndex = today.getDay();
 const todaysPractice = schedule[todayIndex];
+
+function getGentleNudgeMessage(log) {
+  if (log) {
+    return "You showed up today. If that is all the energy you had, that still counts.";
+  }
+
+  if (todaysPractice.energy === "Low") {
+    return "A light day is enough. Even ten quiet minutes with today's plan can keep the habit warm.";
+  }
+
+  if (todaysPractice.energy === "Flexible") {
+    return "You do not need a perfect study block today. A small, curious moment still counts as practice.";
+  }
+
+  return `If you find a small pocket of time later, ${todaysPractice.type.toLowerCase()} is ready when you are.`;
+}
 
 function renderTodayCard() {
   elements.practiceTitle.textContent = todaysPractice.title;
@@ -155,6 +172,10 @@ function renderWeekStrip() {
     `;
     elements.weekStrip.appendChild(block);
   });
+}
+
+function renderGentleNudge(log) {
+  elements.gentleNudgeText.textContent = getGentleNudgeMessage(log);
 }
 
 function showToast(message) {
@@ -243,6 +264,7 @@ elements.form.addEventListener("submit", (event) => {
 
   saveLog(savedLog);
   renderLog(savedLog);
+  renderGentleNudge(savedLog);
   showToast("Practice log saved for today.");
   elements.form.reset();
   elements.practiceTypeInput.value = todaysPractice.type;
@@ -256,3 +278,5 @@ const existingLog = loadLog();
 if (existingLog) {
   renderLog(existingLog);
 }
+
+renderGentleNudge(existingLog);

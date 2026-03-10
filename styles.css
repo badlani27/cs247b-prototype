@@ -339,6 +339,20 @@ button {
   padding: 1rem;
 }
 
+.gentle-nudge {
+  margin-top: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(103, 119, 182, 0.08);
+  border: 1px solid rgba(103, 119, 182, 0.1);
+}
+
+.gentle-nudge p:last-child {
+  margin: 0;
+  max-width: 56ch;
+  color: rgba(56, 56, 56, 0.82);
+}
+
 .week-strip {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
