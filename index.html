@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalkTalk</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">A playful language practice companion</p>
+          <div class="brand-row">
+            <div class="brand-badge" aria-hidden="true">TT</div>
+            <div>
+              <h1>TalkTalk</h1>
+              <p class="subtitle">A lighter way to build a language habit that fits real life</p>
+            </div>
+          </div>
+        </div>
+        <nav class="topnav" aria-label="Primary">
+          <a href="#today-card">Today</a>
+          <a href="#session-log">Log practice</a>
+          <a href="#progress">Progress</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="chip">Designed to feel encouraging, not draining</p>
+            <h2>Your study day, gently mapped out.</h2>
+            <p>
+              See what kind of practice is planned for today, why it matters,
+              and add a quick reflection after a short session that feels doable.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#today-card">See today&apos;s plan</a>
+              <a class="button ghost" href="#session-log">Log a 20-minute session</a>
+            </div>
+          </div>
+
+          <aside class="hero-panel">
+            <p class="panel-label">Today&apos;s gentle rhythm</p>
+            <ul class="session-steps">
+              <li>Warm up with one familiar phrase</li>
+              <li>Complete the recommended focus practice</li>
+              <li>Capture one win and one sticky moment</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="card focus-card" id="today-card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Today&apos;s study recommendation</p>
+                <h3 id="practice-title">Loading today&apos;s practice...</h3>
+              </div>
+              <span class="day-pill" id="day-pill">Today</span>
+            </div>
+
+            <p class="focus-type" id="practice-type"></p>
+            <p class="focus-summary" id="practice-summary"></p>
+
+            <div class="focus-metadata">
+              <div>
+                <span class="meta-label">Suggested time</span>
+                <strong id="practice-duration">20 minutes</strong>
+              </div>
+              <div>
+                <span class="meta-label">Skill area</span>
+                <strong id="practice-skill">Listening</strong>
+              </div>
+              <div>
+                <span class="meta-label">Energy</span>
+                <strong id="practice-energy">Medium</strong>
+              </div>
+            </div>
+
+            <div class="info-band">
+              <div>
+                <p class="meta-label">Why this today?</p>
+                <p id="practice-why"></p>
+              </div>
+              <div>
+                <p class="meta-label">Try this prompt</p>
+                <p id="practice-prompt"></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card mini-card">
+            <p class="section-label">Weekly rhythm</p>
+            <h3>Balanced practice for busy days</h3>
+            <div class="week-strip" id="week-strip" aria-label="Weekly practice schedule"></div>
+          </article>
+
+          <article class="card mini-card">
+            <p class="section-label">Supportive nudges</p>
+            <h3>Ways this app keeps practice light and steady</h3>
+            <ul class="support-list">
+              <li>One clear recommendation instead of a crowded task list</li>
+              <li>Reflection prompts that reward progress, not perfection</li>
+              <li>A visible place to record what actually fit into your day</li>
+            </ul>
+          </article>
+
+          <article class="card progress-card" id="progress">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Momentum</p>
+                <h3>Your recent practice story</h3>
+              </div>
+              <span class="streak-badge">6-day streak</span>
+            </div>
+
+            <div class="progress-grid">
+              <div class="progress-tile accent-rose">
+                <span class="progress-number">4</span>
+                <span class="progress-copy">sessions that fit into this week</span>
+              </div>
+              <div class="progress-tile accent-gold">
+                <span class="progress-number">82</span>
+                <span class="progress-copy">minutes of speaking practice this month</span>
+              </div>
+              <div class="progress-tile accent-lilac">
+                <span class="progress-number">12</span>
+                <span class="progress-copy">phrases you marked as "finally felt natural"</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="log-layout">
+          <article class="card log-card" id="session-log">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Task-friendly action</p>
+                <h3>Log today&apos;s practice</h3>
+              </div>
+              <span class="task-pill">Made for quick reflection</span>
+            </div>
+
+            <form id="practice-log-form" novalidate>
+              <div class="form-grid">
+                <label>
+                  Practice type
+                  <input
+                    id="practice-type-input"
+                    name="practiceType"
+                    type="text"
+                    placeholder="Listening + shadowing"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Duration
+                  <select id="duration-input" name="duration" required>
+                    <option value="10">10 minutes</option>
+                    <option value="15">15 minutes</option>
+                    <option value="20" selected>20 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="45">45 minutes</option>
+                  </select>
+                </label>
+
+                <label class="wide">
+                  What did you do?
+                  <textarea
+                    id="summary-input"
+                    name="summary"
+                    rows="4"
+                    placeholder="Example: I listened to a short café dialogue, repeated each line out loud, and practiced a few phrases until they felt smoother."
+                    required
+                  ></textarea>
+                </label>
+
+                <label>
+                  One small win
+                  <input
+                    id="win-input"
+                    name="win"
+                    type="text"
+                    placeholder="I caught the key phrase without subtitles"
+                    required
+                  />
+                </label>
+
+                <label>
+                  What still feels tricky?
+                  <input
+                    id="challenge-input"
+                    name="challenge"
+                    type="text"
+                    placeholder="Fast transitions between phrases"
+                    required
+                  />
+                </label>
+              </div>
+
+              <div class="form-footer">
+                <p class="helper-text" id="log-helper">
+                  Tip: a few honest notes are enough, especially on a full day.
+                </p>
+                <button class="button primary" type="submit">Submit log</button>
+              </div>
+            </form>
+          </article>
+
+          <aside class="card submitted-card">
+            <p class="section-label">Latest saved entry</p>
+            <div id="empty-state">
+              <h3>No practice logged yet today</h3>
+              <p>Once you submit a session, your summary will appear here.</p>
+            </div>
+
+            <div id="log-output" class="hidden" aria-live="polite">
+              <h3 id="output-title"></h3>
+              <p id="output-summary"></p>
+              <dl class="output-list">
+                <div>
+                  <dt>Win</dt>
+                  <dd id="output-win"></dd>
+                </div>
+                <div>
+                  <dt>Still tricky</dt>
+                  <dd id="output-challenge"></dd>
+                </div>
+                <div>
+                  <dt>Saved at</dt>
+                  <dd id="output-time"></dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite">
+      Practice log saved for today.
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
