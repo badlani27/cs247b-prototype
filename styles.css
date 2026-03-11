@@ -1,14 +1,14 @@
 :root {
-  --bg: #f3eae3;
-  --primary: #6777b6;
-  --secondary: #cad183;
-  --text: #383838;
+  --bg: #f6efe7;
+  --primary: #4455a7;
+  --secondary: #cfd974;
+  --text: #2f3140;
   --rose: #d27089;
-  --lilac: #d3c1cd;
-  --gold: #eece7b;
+  --lilac: #d9d1e5;
+  --gold: #f0d184;
   --orange: #d8560e;
-  --white: #fffaf6;
-  --shadow: 0 22px 45px rgba(103, 119, 182, 0.12);
+  --white: #fffdf8;
+  --shadow: 0 22px 45px rgba(68, 85, 167, 0.12);
   --radius-lg: 28px;
   --radius-md: 18px;
   --radius-sm: 12px;
@@ -31,6 +31,10 @@ body {
     var(--bg);
   color: var(--text);
   font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 a {
@@ -61,7 +65,7 @@ button {
 }
 
 .page-shell {
-  width: min(1180px, calc(100% - 2rem));
+  width: min(1040px, calc(100% - 2rem));
   margin: 0 auto;
   padding: 1.5rem 0 3rem;
 }
@@ -71,7 +75,7 @@ button {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .eyebrow {
@@ -102,7 +106,8 @@ button {
 
 .topbar h1,
 .hero h2,
-.card h3 {
+.card h3,
+.panel-title {
   margin: 0;
 }
 
@@ -133,7 +138,7 @@ button {
 
 .hero {
   display: grid;
-  grid-template-columns: 1.3fr 0.9fr;
+  grid-template-columns: 1.2fr 0.8fr;
   gap: 1.25rem;
   align-items: stretch;
 }
@@ -147,7 +152,7 @@ button {
 }
 
 .hero-copy {
-  padding: 2.4rem;
+  padding: 2.5rem;
   position: relative;
   overflow: hidden;
 }
@@ -168,7 +173,7 @@ button {
 .panel-label,
 .section-label,
 .meta-label {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   letter-spacing: 0.02em;
 }
 
@@ -182,14 +187,14 @@ button {
 }
 
 .hero h2 {
-  font-size: clamp(2rem, 5vw, 3.7rem);
-  line-height: 0.98;
-  max-width: 12ch;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 0.96;
+  max-width: 10ch;
 }
 
 .hero-copy p:not(.chip) {
-  max-width: 58ch;
-  font-size: 1.05rem;
+  max-width: 42ch;
+  font-size: 1.08rem;
 }
 
 .hero-actions {
@@ -230,13 +235,23 @@ button {
 
 .hero-panel,
 .card {
-  padding: 1.5rem;
+  padding: 1.4rem;
 }
 
 .hero-panel {
   background:
-    linear-gradient(155deg, rgba(103, 119, 182, 0.08), rgba(211, 193, 205, 0.4)),
+    linear-gradient(155deg, rgba(68, 85, 167, 0.08), rgba(217, 209, 229, 0.45)),
     rgba(255, 250, 246, 0.94);
+}
+
+.profile-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.panel-title {
+  font-size: 1.4rem;
 }
 
 .panel-label,
@@ -247,27 +262,47 @@ button {
   font-weight: 700;
 }
 
-.session-steps,
-.support-list {
-  margin: 1rem 0 0;
-  padding-left: 1.2rem;
+.checkin-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
-.session-steps li,
-.support-list li {
-  margin-bottom: 0.8rem;
+.profile-summary {
+  margin: 0.9rem 0 0;
+}
+
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.profile-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(68, 85, 167, 0.1);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.profile-guidance {
+  margin-bottom: 1rem;
 }
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 1.25rem;
 }
 
 .focus-card {
-  grid-row: span 2;
   background:
-    linear-gradient(135deg, rgba(103, 119, 182, 0.08), rgba(238, 206, 123, 0.12)),
+    linear-gradient(135deg, rgba(68, 85, 167, 0.08), rgba(240, 209, 132, 0.14)),
     rgba(255, 250, 246, 0.96);
 }
 
@@ -306,13 +341,17 @@ button {
 
 .focus-type {
   margin: 1.3rem 0 0.6rem;
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 700;
+  color: var(--primary);
 }
 
 .focus-summary {
   margin: 0 0 1.4rem;
-  max-width: 58ch;
+  max-width: 28ch;
+  font-size: 1.4rem;
+  line-height: 1.35;
+  font-weight: 700;
 }
 
 .focus-metadata {
@@ -323,7 +362,8 @@ button {
 }
 
 .focus-metadata div,
-.info-band {
+.practice-prompt,
+.checkin-output {
   background: rgba(255, 255, 255, 0.65);
   border-radius: var(--radius-md);
 }
@@ -332,74 +372,103 @@ button {
   padding: 1rem;
 }
 
-.info-band {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+.practice-prompt,
+.checkin-output {
   padding: 1rem;
 }
 
-.gentle-nudge {
-  margin-top: 1rem;
-  padding: 0.95rem 1rem;
-  border-radius: var(--radius-md);
-  background: rgba(103, 119, 182, 0.08);
-  border: 1px solid rgba(103, 119, 182, 0.1);
-}
-
-.gentle-nudge p:last-child {
+.practice-prompt p:last-child,
+.checkin-output p:last-child,
+.checkin-prompt {
   margin: 0;
-  max-width: 56ch;
-  color: rgba(56, 56, 56, 0.82);
-}
-
-.week-strip {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-top: 1rem;
-}
-
-.week-block {
-  padding: 0.85rem 0.55rem;
-  border-radius: var(--radius-sm);
-  background: rgba(211, 193, 205, 0.28);
-  text-align: center;
-}
-
-.week-block.today {
-  background: rgba(202, 209, 131, 0.62);
-}
-
-.week-day {
-  display: block;
-  font-weight: 700;
-}
-
-.week-task {
-  display: block;
-  font-size: 0.85rem;
-  margin-top: 0.35rem;
+  color: rgba(47, 49, 64, 0.84);
 }
 
 .progress-card {
   background:
-    linear-gradient(135deg, rgba(238, 206, 123, 0.15), rgba(210, 112, 137, 0.08)),
+    linear-gradient(135deg, rgba(240, 209, 132, 0.16), rgba(210, 112, 137, 0.08)),
     rgba(255, 250, 246, 0.95);
+}
+
+.checkin-prompt {
+  margin: 1rem 0 1.1rem;
+}
+
+.checkin-form {
+  margin-top: 0;
+}
+
+.inline-footer {
+  margin-top: 0;
+}
+
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(47, 49, 64, 0.32);
+  backdrop-filter: blur(6px);
+}
+
+.onboarding-card {
+  width: min(720px, 100%);
+  background:
+    linear-gradient(145deg, rgba(211, 193, 205, 0.2), rgba(255, 253, 248, 0.98)),
+    rgba(255, 253, 248, 0.98);
+}
+
+.onboarding-progress {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.1rem 0 1.4rem;
+}
+
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(68, 85, 167, 0.16);
+}
+
+.progress-dot.active {
+  background: var(--primary);
+}
+
+.progress-dot.complete {
+  background: rgba(207, 217, 116, 0.9);
+}
+
+.onboarding-copy {
+  margin: 0 0 1rem;
+  max-width: 52ch;
+}
+
+.onboarding-grid {
+  margin-top: 0;
+}
+
+.onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
 }
 
 .progress-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
-  margin-top: 1rem;
+  margin-top: 1.2rem;
 }
 
 .progress-tile {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  min-height: 150px;
+  min-height: 124px;
   padding: 1rem;
   border-radius: var(--radius-md);
 }
@@ -418,7 +487,7 @@ button {
 
 .progress-number {
   font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   line-height: 1;
 }
 
@@ -481,7 +550,7 @@ select:focus,
 
 .helper-text {
   margin: 0;
-  max-width: 50ch;
+  max-width: 42ch;
 }
 
 .submitted-card {
@@ -535,10 +604,9 @@ select:focus,
   }
 
   .focus-card {
-    grid-row: auto;
+    grid-template-columns: 1fr;
   }
 
-  .info-band,
   .focus-metadata,
   .form-grid {
     grid-template-columns: 1fr;
@@ -563,5 +631,14 @@ select:focus,
 
   .topnav {
     padding-top: 0;
+  }
+
+  .onboarding-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .onboarding-actions .button {
+    width: 100%;
   }
 }

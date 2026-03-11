@@ -10,44 +10,52 @@
     <div class="page-shell">
       <header class="topbar">
         <div>
-          <p class="eyebrow">A playful language practice companion</p>
+          <p class="eyebrow">Daily language practice</p>
           <div class="brand-row">
             <div class="brand-badge" aria-hidden="true">TT</div>
             <div>
               <h1>TalkTalk</h1>
-              <p class="subtitle">A lighter way to build a language habit that fits real life</p>
+              <p class="subtitle" id="brand-subtitle">A focused way to practice and log your target language</p>
             </div>
           </div>
         </div>
         <nav class="topnav" aria-label="Primary">
-          <a href="#today-card">Today</a>
-          <a href="#session-log">Log practice</a>
-          <a href="#progress">Progress</a>
+          <a href="#today-card">Practice</a>
+          <a href="#session-log">Log</a>
         </nav>
       </header>
 
       <main>
         <section class="hero">
           <div class="hero-copy">
-            <p class="chip">Designed to feel encouraging, not draining</p>
-            <h2>Your study day, gently mapped out.</h2>
+            <p class="chip" id="hero-chip">Start with one clear activity</p>
+            <h2 id="hero-title">Practice your language today.</h2>
             <p>
-              See what kind of practice is planned for today, why it matters,
-              and add a quick reflection after a short session that feels doable.
+              Start with today's recommended language activity, then log exactly
+              what you practiced and how long you spent.
             </p>
             <div class="hero-actions">
-              <a class="button primary" href="#today-card">See today&apos;s plan</a>
-              <a class="button ghost" href="#session-log">Log a 20-minute session</a>
+              <a class="button primary" href="#today-card">Start practice</a>
+              <a class="button ghost" href="#session-log">Log practice</a>
             </div>
           </div>
 
-          <aside class="hero-panel">
-            <p class="panel-label">Today&apos;s gentle rhythm</p>
-            <ul class="session-steps">
-              <li>Warm up with one familiar phrase</li>
-              <li>Complete the recommended focus practice</li>
-              <li>Capture one win and one sticky moment</li>
-            </ul>
+          <aside class="hero-panel profile-panel">
+            <p class="panel-label">Your learning profile</p>
+            <h3 class="panel-title" id="profile-heading">Tailored for your practice style</h3>
+            <p class="profile-summary" id="profile-summary">
+              Built around your language, goal, and learning strategy.
+            </p>
+            <div class="profile-tags">
+              <span class="profile-tag" id="profile-language-tag">Spanish</span>
+              <span class="profile-tag" id="profile-level-tag">Beginner</span>
+              <span class="profile-tag" id="profile-strategy-tag">Conversation and speaking</span>
+            </div>
+            <div class="practice-prompt profile-guidance">
+              <p class="meta-label">How TalkTalk will guide you</p>
+              <p id="strategy-guidance"></p>
+            </div>
+            <button class="button ghost" id="edit-onboarding-button" type="button">Edit setup</button>
           </aside>
         </section>
 
@@ -55,10 +63,10 @@
           <article class="card focus-card" id="today-card">
             <div class="card-head">
               <div>
-                <p class="section-label">Today&apos;s study recommendation</p>
+                <p class="section-label" id="practice-section-label">Today&apos;s practice</p>
                 <h3 id="practice-title">Loading today&apos;s practice...</h3>
               </div>
-              <span class="day-pill" id="day-pill">Today</span>
+              <span class="day-pill" id="day-pill">Start here</span>
             </div>
 
             <p class="focus-type" id="practice-type"></p>
@@ -66,75 +74,85 @@
 
             <div class="focus-metadata">
               <div>
+                <span class="meta-label">Practice type</span>
+                <strong id="practice-skill">Conversation</strong>
+              </div>
+              <div>
                 <span class="meta-label">Suggested time</span>
                 <strong id="practice-duration">20 minutes</strong>
               </div>
               <div>
-                <span class="meta-label">Skill area</span>
-                <strong id="practice-skill">Listening</strong>
-              </div>
-              <div>
-                <span class="meta-label">Energy</span>
-                <strong id="practice-energy">Medium</strong>
+                <span class="meta-label">Goal tie-in</span>
+                <strong id="practice-goal">Speak more confidently</strong>
               </div>
             </div>
 
-            <div class="info-band">
-              <div>
-                <p class="meta-label">Why this today?</p>
-                <p id="practice-why"></p>
-              </div>
-              <div>
-                <p class="meta-label">Try this prompt</p>
-                <p id="practice-prompt"></p>
-              </div>
-            </div>
-
-            <div class="gentle-nudge" aria-live="polite">
-              <p class="meta-label">Gentle nudge</p>
-              <p id="gentle-nudge-text">
-                If you find a small pocket of time later, today's practice is already picked for you.
-              </p>
+            <div class="practice-prompt" aria-live="polite">
+              <p class="meta-label">Try this</p>
+              <p id="practice-prompt"></p>
             </div>
           </article>
 
-          <article class="card mini-card">
-            <p class="section-label">Weekly rhythm</p>
-            <h3>Balanced practice for busy days</h3>
-            <div class="week-strip" id="week-strip" aria-label="Weekly practice schedule"></div>
-          </article>
-
-          <article class="card mini-card">
-            <p class="section-label">Supportive nudges</p>
-            <h3>Ways this app keeps practice light and steady</h3>
-            <ul class="support-list">
-              <li>One clear recommendation instead of a crowded task list</li>
-              <li>Reflection prompts that reward progress, not perfection</li>
-              <li>A visible place to record what actually fit into your day</li>
-            </ul>
-          </article>
-
-          <article class="card progress-card" id="progress">
+          <article class="card progress-card">
             <div class="card-head">
               <div>
-                <p class="section-label">Momentum</p>
-                <h3>Your recent practice story</h3>
+                <p class="section-label">Quick check-in</p>
+                <h3>Notice whether today feels easier</h3>
               </div>
-              <span class="streak-badge">6-day streak</span>
+              <span class="streak-badge" id="checkin-status">No check-in yet</span>
+            </div>
+
+            <p class="checkin-prompt" id="checkin-prompt">
+              Try answering one short question in your target language after you practice.
+            </p>
+
+            <form id="checkin-form" class="checkin-form" novalidate>
+              <label>
+                How did it feel?
+                <select id="confidence-input" name="confidence" required>
+                  <option value="stretching">Still stretching</option>
+                  <option value="steady">Getting steadier</option>
+                  <option value="strong">Felt easy today</option>
+                </select>
+              </label>
+
+              <label>
+                Your answer
+                <textarea
+                  id="checkin-response-input"
+                  name="response"
+                  rows="4"
+                  placeholder="Write 1 to 3 sentences in the language you are studying."
+                  required
+                ></textarea>
+              </label>
+
+              <div class="form-footer inline-footer">
+                <p class="helper-text" id="checkin-helper">
+                  Keep it short. The goal is to notice growth, not be perfect.
+                </p>
+                <button class="button primary" type="submit">Save check-in</button>
+              </div>
+            </form>
+
+            <div id="checkin-output" class="checkin-output hidden" aria-live="polite">
+              <p class="meta-label">Feedback</p>
+              <p id="checkin-feedback"></p>
+              <p id="checkin-answer"></p>
             </div>
 
             <div class="progress-grid">
               <div class="progress-tile accent-rose">
-                <span class="progress-number">4</span>
-                <span class="progress-copy">sessions that fit into this week</span>
+                <span class="progress-number" id="session-count">0</span>
+                <span class="progress-copy">sessions logged</span>
               </div>
               <div class="progress-tile accent-gold">
-                <span class="progress-number">82</span>
-                <span class="progress-copy">minutes of speaking practice this month</span>
+                <span class="progress-number" id="minutes-count">0</span>
+                <span class="progress-copy">minutes practiced</span>
               </div>
               <div class="progress-tile accent-lilac">
-                <span class="progress-number">12</span>
-                <span class="progress-copy">phrases you marked as "finally felt natural"</span>
+                <span class="progress-number" id="confidence-level">-</span>
+                <span class="progress-copy">latest confidence signal</span>
               </div>
             </div>
           </article>
@@ -144,27 +162,32 @@
           <article class="card log-card" id="session-log">
             <div class="card-head">
               <div>
-                <p class="section-label">Task-friendly action</p>
+                <p class="section-label">Log practice</p>
                 <h3>Log today&apos;s practice</h3>
               </div>
-              <span class="task-pill">Made for quick reflection</span>
+              <span class="task-pill">Clear categories and time</span>
             </div>
 
             <form id="practice-log-form" novalidate>
               <div class="form-grid">
                 <label>
                   Practice type
-                  <input
+                  <select
                     id="practice-type-input"
                     name="practiceType"
-                    type="text"
-                    placeholder="Listening + shadowing"
                     required
-                  />
+                  >
+                    <option value="Conversation">Conversation</option>
+                    <option value="Exercises">Exercises</option>
+                    <option value="Vocabulary">Vocabulary</option>
+                    <option value="Listening">Listening</option>
+                    <option value="Reading">Reading</option>
+                    <option value="Writing">Writing</option>
+                  </select>
                 </label>
 
                 <label>
-                  Duration
+                  Time spent
                   <select id="duration-input" name="duration" required>
                     <option value="10">10 minutes</option>
                     <option value="15">15 minutes</option>
@@ -175,34 +198,34 @@
                 </label>
 
                 <label class="wide">
-                  What did you do?
+                  What did you practice?
                   <textarea
                     id="summary-input"
                     name="summary"
                     rows="4"
-                    placeholder="Example: I listened to a short café dialogue, repeated each line out loud, and practiced a few phrases until they felt smoother."
+                    placeholder="Example: I had a 10-minute conversation, reviewed restaurant vocabulary, or finished two grammar exercises."
                     required
                   ></textarea>
                 </label>
 
                 <label>
-                  One small win
+                  One phrase or win
                   <input
                     id="win-input"
                     name="win"
                     type="text"
-                    placeholder="I caught the key phrase without subtitles"
+                    placeholder="I answered a question without translating first"
                     required
                   />
                 </label>
 
                 <label>
-                  What still feels tricky?
+                  What to repeat next time
                   <input
                     id="challenge-input"
                     name="challenge"
                     type="text"
-                    placeholder="Fast transitions between phrases"
+                    placeholder="Conversation fillers and follow-up questions"
                     required
                   />
                 </label>
@@ -210,9 +233,9 @@
 
               <div class="form-footer">
                 <p class="helper-text" id="log-helper">
-                  Tip: a few honest notes are enough, especially on a full day.
+                  Choose the practice type, time spent, and one useful note about how it went.
                 </p>
-                <button class="button primary" type="submit">Submit log</button>
+                <button class="button primary" type="submit">Save log</button>
               </div>
             </form>
           </article>
@@ -221,7 +244,7 @@
             <p class="section-label">Latest saved entry</p>
             <div id="empty-state">
               <h3>No practice logged yet today</h3>
-              <p>Once you submit a session, your summary will appear here.</p>
+              <p>Once you save a log, your latest practice details will appear here.</p>
             </div>
 
             <div id="log-output" class="hidden" aria-live="polite">
@@ -245,6 +268,120 @@
           </aside>
         </section>
       </main>
+    </div>
+
+    <div class="onboarding-overlay hidden" id="onboarding-overlay">
+      <div class="card onboarding-card" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+        <div class="card-head">
+          <div>
+            <p class="section-label">Welcome</p>
+            <h3 id="onboarding-title">Set up your practice in a few steps</h3>
+          </div>
+          <span class="task-pill" id="onboarding-step-label">Step 1 of 3</span>
+        </div>
+
+        <div class="onboarding-progress" aria-hidden="true">
+          <span class="progress-dot active"></span>
+          <span class="progress-dot"></span>
+          <span class="progress-dot"></span>
+        </div>
+
+        <form id="onboarding-form" novalidate>
+          <section class="onboarding-step" data-step="0">
+            <p class="onboarding-copy">
+              Tell us what language you are studying and where you are starting from.
+            </p>
+            <div class="form-grid onboarding-grid">
+              <label>
+                Language
+                <input
+                  id="onboarding-language-input"
+                  name="language"
+                  type="text"
+                  placeholder="Spanish"
+                  required
+                />
+              </label>
+              <label>
+                Current level
+                <select id="onboarding-level-input" name="level" required>
+                  <option>Beginner</option>
+                  <option>Early intermediate</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="onboarding-step hidden" data-step="1">
+            <p class="onboarding-copy">
+              Choose the goal and session length that would feel most useful right now.
+            </p>
+            <div class="form-grid onboarding-grid">
+              <label class="wide">
+                Main goal
+                <select id="onboarding-goal-input" name="goal" required>
+                  <option>Speak more confidently</option>
+                  <option>Hold real conversations</option>
+                  <option>Build vocabulary</option>
+                  <option>Improve listening</option>
+                  <option>Keep a daily habit</option>
+                </select>
+              </label>
+              <label>
+                Preferred session length
+                <select id="onboarding-session-length-input" name="sessionLength" required>
+                  <option value="10">10 minutes</option>
+                  <option value="15">15 minutes</option>
+                  <option value="20">20 minutes</option>
+                  <option value="30">30 minutes</option>
+                </select>
+              </label>
+              <label>
+                Near-term target
+                <input
+                  id="onboarding-motivation-input"
+                  name="motivation"
+                  type="text"
+                  placeholder="Order food, follow podcasts, chat with friends"
+                  required
+                />
+              </label>
+            </div>
+          </section>
+
+          <section class="onboarding-step hidden" data-step="2">
+            <p class="onboarding-copy">
+              Pick the learning strategy you want the app to lean into most often.
+            </p>
+            <div class="form-grid onboarding-grid">
+              <label class="wide">
+                Preferred learning strategy
+                <select id="onboarding-strategy-input" name="strategy" required>
+                  <option>Conversation and speaking</option>
+                  <option>Listening and shadowing</option>
+                  <option>Structured exercises</option>
+                  <option>Vocabulary in context</option>
+                  <option>Reading and writing</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <div class="form-footer">
+            <p class="helper-text" id="onboarding-helper">
+              We will use this to tailor your daily practice and check-ins.
+            </p>
+            <div class="onboarding-actions">
+              <button class="button ghost hidden" id="onboarding-back-button" type="button">Back</button>
+              <button class="button ghost hidden" id="onboarding-close-button" type="button">Close</button>
+              <button class="button primary" id="onboarding-next-button" type="button">Next</button>
+              <button class="button primary hidden" id="onboarding-submit-button" type="submit">Finish setup</button>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
 
     <div class="toast hidden" id="toast" role="status" aria-live="polite">
